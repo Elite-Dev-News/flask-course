@@ -21,7 +21,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 
 | Part | Topic | Video | Code |
 | --- | --- | --- | --- |
-| 01 | Hello Flask | video link coming | [`part-01`](../../tree/part-01) |
+| 01 | Hello Flask | [video](https://youtu.be/ZDGvTaI3eOg) | [`part-01`](../../tree/part-01) |
 
 ## License
 
