@@ -15,6 +15,8 @@ uv run flask --app app run --debug
 
 Then open http://127.0.0.1:5000/ in your browser.
 
+Part 02: same command, then open http://127.0.0.1:5000/bookmarks/ and http://127.0.0.1:5000/bookmarks/1.
+
 Debug mode is for your own machine only. Never turn it on for a server other people can reach.
 
 ## Parts
@@ -22,6 +24,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | Part | Topic | Video | Code |
 | --- | --- | --- | --- |
 | 01 | Hello Flask | [video](https://youtu.be/ZDGvTaI3eOg) | [`part-01`](../../tree/part-01) |
+| 02 | Routes and url_for | soon | [`part-02`](../../tree/part-02) |
 
 ## License
 
