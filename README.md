@@ -27,7 +27,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | --- | --- | --- | --- |
 | 01 | Hello Flask | [video](https://youtu.be/ZDGvTaI3eOg) | [`part-01`](../../tree/part-01) |
 | 02 | Routes and url_for | [video](https://youtu.be/i0r-wzaWBPE) | [`part-02`](../../tree/part-02) |
-| 03 | Templates (Jinja) and static files | coming soon | [`part-03`](../../tree/part-03) |
+| 03 | Templates (Jinja) and static files | [video](https://youtu.be/vQoj1ZVPdog) | [`part-03`](../../tree/part-03) |
 
 ## License
 
