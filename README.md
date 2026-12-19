@@ -17,6 +17,8 @@ Then open http://127.0.0.1:5000/ in your browser.
 
 Part 02: same command, then open http://127.0.0.1:5000/bookmarks/ and http://127.0.0.1:5000/bookmarks/1.
 
+Part 03: the HTML now lives in `templates/` (every page extends `base.html`) and the CSS in `static/style.css`.
+
 Debug mode is for your own machine only. Never turn it on for a server other people can reach.
 
 ## Parts
@@ -25,6 +27,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | --- | --- | --- | --- |
 | 01 | Hello Flask | [video](https://youtu.be/ZDGvTaI3eOg) | [`part-01`](../../tree/part-01) |
 | 02 | Routes and url_for | [video](https://youtu.be/i0r-wzaWBPE) | [`part-02`](../../tree/part-02) |
+| 03 | Templates (Jinja) and static files | coming soon | [`part-03`](../../tree/part-03) |
 
 ## License
 

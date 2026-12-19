@@ -1,0 +1,22 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  background: #f6f7fb;
+  color: #1f2430;
+}
+
+nav {
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #d9dce6;
+  font-weight: 700;
+}
+
+a {
+  color: #2f6fde;
+}
+
+li {
+  margin: 0.5rem 0;
+}
