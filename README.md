@@ -33,7 +33,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | 01 | Hello Flask | [video](https://youtu.be/ZDGvTaI3eOg) | [`part-01`](../../tree/part-01) |
 | 02 | Routes and url_for | [video](https://youtu.be/i0r-wzaWBPE) | [`part-02`](../../tree/part-02) |
 | 03 | Templates (Jinja) and static files | [video](https://youtu.be/vQoj1ZVPdog) | [`part-03`](../../tree/part-03) |
-| 04 | Forms, POST, redirect after POST and flash messages | coming soon | [`part-04`](../../tree/part-04) |
+| 04 | Forms, POST, redirect after POST and flash messages | [video](https://youtu.be/FFc9yoN3xHo) | [`part-04`](../../tree/part-04) |
 
 ## License
 
