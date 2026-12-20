@@ -7,4 +7,5 @@
       <li><a href="{{ url_for('show', bookmark_id=bookmark.id) }}">{{ bookmark.title }}</a></li>
     {% endfor %}
   </ul>
+  <a href="{{ url_for('add') }}">Add bookmark</a>
 {% endblock %}

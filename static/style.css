@@ -20,3 +20,28 @@ a {
 li {
   margin: 0.5rem 0;
 }
+
+label {
+  display: block;
+  margin: 0.75rem 0;
+}
+
+input {
+  font: inherit;
+  padding: 0.3rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.3rem 1rem;
+}
+
+.flash {
+  padding: 0.5rem 0.75rem;
+  background: #e3f4e6;
+  border-left: 4px solid #2e9a4b;
+}
+
+.error {
+  color: #c0392b;
+}

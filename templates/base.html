@@ -8,6 +8,9 @@
 <body>
   <nav><a href="{{ url_for('index') }}">Bookmarks</a></nav>
   <main>
+    {% for message in get_flashed_messages() %}
+      <p class="flash">{{ message }}</p>
+    {% endfor %}
     {% block content %}{% endblock %}
   </main>
 </body>

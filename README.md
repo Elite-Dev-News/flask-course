@@ -19,6 +19,11 @@ Part 02: same command, then open http://127.0.0.1:5000/bookmarks/ and http://127
 
 Part 03: the HTML now lives in `templates/` (every page extends `base.html`) and the CSS in `static/style.css`.
 
+Part 04: same command, then open http://127.0.0.1:5000/bookmarks/add and save a bookmark (it stays in memory until
+you stop the server). Flash messages need a secret key: the app reads `SECRET_KEY` from the environment and falls
+back to `"dev"` on your own machine. Make a real one with
+`uv run python -c 'import secrets; print(secrets.token_hex())'` and set it as `SECRET_KEY` anywhere else.
+
 Debug mode is for your own machine only. Never turn it on for a server other people can reach.
 
 ## Parts
@@ -28,6 +33,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | 01 | Hello Flask | [video](https://youtu.be/ZDGvTaI3eOg) | [`part-01`](../../tree/part-01) |
 | 02 | Routes and url_for | [video](https://youtu.be/i0r-wzaWBPE) | [`part-02`](../../tree/part-02) |
 | 03 | Templates (Jinja) and static files | [video](https://youtu.be/vQoj1ZVPdog) | [`part-03`](../../tree/part-03) |
+| 04 | Forms, POST, redirect after POST and flash messages | coming soon | [`part-04`](../../tree/part-04) |
 
 ## License
 
