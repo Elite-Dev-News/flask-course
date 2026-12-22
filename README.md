@@ -38,7 +38,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | 02 | Routes and url_for | [video](https://youtu.be/i0r-wzaWBPE) | [`part-02`](../../tree/part-02) |
 | 03 | Templates (Jinja) and static files | [video](https://youtu.be/vQoj1ZVPdog) | [`part-03`](../../tree/part-03) |
 | 04 | Forms, POST, redirect after POST and flash messages | [video](https://youtu.be/FFc9yoN3xHo) | [`part-04`](../../tree/part-04) |
-| 05 | Database with Flask-SQLAlchemy (SQLAlchemy 2) | coming soon | [`part-05`](../../tree/part-05) |
+| 05 | Database with Flask-SQLAlchemy (SQLAlchemy 2) | [video](https://youtu.be/g5oYKCfG1Qc) | [`part-05`](../../tree/part-05) |
 
 ## License
 
