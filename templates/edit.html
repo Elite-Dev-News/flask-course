@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Edit bookmark</h1>
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+  <form method="post">
+    <label>URL <input name="url" value="{{ bookmark.url }}"></label>
+    <label>Title <input name="title" value="{{ bookmark.title }}"></label>
+    <button type="submit">Save</button>
+  </form>
+{% endblock %}
