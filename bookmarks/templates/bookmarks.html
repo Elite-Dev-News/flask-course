@@ -4,17 +4,17 @@
   <h1>All bookmarks</h1>
   <ul>
     {% for bookmark in page.items %}
-      <li><a href="{{ url_for('show', bookmark_id=bookmark.id) }}">{{ bookmark.title }}</a></li>
+      <li><a href="{{ url_for('bm.show', bookmark_id=bookmark.id) }}">{{ bookmark.title }}</a></li>
     {% endfor %}
   </ul>
   <p class="pages">
     {% if page.has_prev %}
-      <a href="{{ url_for('bookmarks', page=page.prev_num) }}">Previous</a>
+      <a href="{{ url_for('bm.bookmarks', page=page.prev_num) }}">Previous</a>
     {% endif %}
     Page {{ page.page }} of {{ page.pages }}
     {% if page.has_next %}
-      <a href="{{ url_for('bookmarks', page=page.next_num) }}">Next</a>
+      <a href="{{ url_for('bm.bookmarks', page=page.next_num) }}">Next</a>
     {% endif %}
   </p>
-  <a href="{{ url_for('add') }}">Add bookmark</a>
+  <a href="{{ url_for('bm.add') }}">Add bookmark</a>
 {% endblock %}

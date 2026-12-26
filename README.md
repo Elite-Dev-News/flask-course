@@ -10,10 +10,11 @@ Built with Python 3.12, [uv](https://docs.astral.sh/uv/) and Flask 3.1 (plus Fla
 
 ```bash
 uv sync
-uv run flask --app app run --debug
+uv run flask --app bookmarks run --debug
 ```
 
-Then open http://127.0.0.1:5000/ in your browser.
+Then open http://127.0.0.1:5000/ in your browser. Parts 01 to 06 keep everything in one `app.py`, so on those tags the
+command is `uv run flask --app app run --debug`.
 
 Part 02: same command, then open http://127.0.0.1:5000/bookmarks/ and http://127.0.0.1:5000/bookmarks/1.
 
@@ -34,6 +35,23 @@ delete anything. A missing bookmark such as http://127.0.0.1:5000/bookmarks/999 
 shows 5 bookmarks per page with Previous and Next links (`?page=2`). The app now starts with 12 starter bookmarks: if you
 still have the database from part 05, stop the server and delete `instance/bookmarks.db` to get them.
 
+Part 07: the single `app.py` is now a package, and the command is `uv run flask --app bookmarks run --debug` (Flask
+finds the `create_app()` function on its own). The app works exactly as in part 06; only the files changed:
+
+```text
+bookmarks/
+  __init__.py     create_app(): config, db.init_app, register the blueprint, create tables + starters
+  extensions.py   db = SQLAlchemy(...), created without an app
+  models.py       the Bookmark model and the starter bookmarks
+  views.py        the "bm" blueprint with all the routes
+  templates/      the HTML templates (moved inside the package)
+  static/         style.css (moved inside the package)
+```
+
+Nothing imports a global `app`, so there are no circular imports. Endpoint names now start with the blueprint name, so
+links use `url_for('bm.index')`, `url_for('bm.bookmarks')`, `url_for('bm.show', bookmark_id=...)` and so on
+(`uv run flask --app bookmarks routes` lists them all).
+
 Debug mode is for your own machine only. Never turn it on for a server other people can reach.
 
 ## Parts
@@ -46,6 +64,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | 04 | Forms, POST, redirect after POST and flash messages | [video](https://youtu.be/FFc9yoN3xHo) | [`part-04`](../../tree/part-04) |
 | 05 | Database with Flask-SQLAlchemy (SQLAlchemy 2) | [video](https://youtu.be/g5oYKCfG1Qc) | [`part-05`](../../tree/part-05) |
 | 06 | Edit, delete, 404 and pagination | [video](https://youtu.be/1l0Gsj0GRco) | [`part-06`](../../tree/part-06) |
+| 07 | App factory and blueprints | coming soon | [`part-07`](../../tree/part-07) |
 
 ## License
 

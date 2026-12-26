@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>{{ bookmark.title }}</h1>
+  <p><a href="{{ bookmark.url }}">{{ bookmark.url }}</a></p>
+  <p><a href="{{ url_for('bm.edit', bookmark_id=bookmark.id) }}">Edit</a></p>
+  <form method="post" action="{{ url_for('bm.delete', bookmark_id=bookmark.id) }}">
+    <button type="submit">Delete</button>
+  </form>
+  <p><a href="{{ url_for('bm.bookmarks') }}">All bookmarks</a></p>
+{% endblock %}
