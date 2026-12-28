@@ -2,7 +2,7 @@ import os
 
 from flask import Flask
 
-from bookmarks.extensions import db
+from bookmarks.extensions import db, migrate
 from bookmarks.models import add_starters
 from bookmarks.views import bp
 
@@ -15,10 +15,11 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     db.init_app(app)
+    migrate.init_app(app, db)
     app.register_blueprint(bp)
 
-    with app.app_context():
-        db.create_all()
+    @app.cli.command("seed")
+    def seed():
         add_starters()
 
     return app

@@ -8,6 +8,7 @@
   <form method="post">
     <label>URL <input name="url" value="{{ bookmark.url }}"></label>
     <label>Title <input name="title" value="{{ bookmark.title }}"></label>
+    <label>Notes <textarea name="notes">{{ bookmark.notes or "" }}</textarea></label>
     <button type="submit">Save</button>
   </form>
 {% endblock %}

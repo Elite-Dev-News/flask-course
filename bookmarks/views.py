@@ -29,10 +29,11 @@ def add():
     if request.method == "POST":
         url = request.form.get("url", "").strip()
         title = request.form.get("title", "").strip()
+        notes = request.form.get("notes", "").strip()
         if not url or not title:
             error = "Please enter both a URL and a title."
             return render_template("add.html", error=error), 400
-        db.session.add(Bookmark(title=title, url=url))
+        db.session.add(Bookmark(title=title, url=url, notes=notes))
         db.session.commit()
         flash("Bookmark saved.")
         return redirect(url_for("bm.bookmarks"))
@@ -45,11 +46,13 @@ def edit(bookmark_id):
     if request.method == "POST":
         url = request.form.get("url", "").strip()
         title = request.form.get("title", "").strip()
+        notes = request.form.get("notes", "").strip()
         if not url or not title:
             error = "Please enter both a URL and a title."
             return render_template("edit.html", bookmark=bookmark, error=error), 400
         bookmark.url = url
         bookmark.title = title
+        bookmark.notes = notes
         db.session.commit()
         flash("Bookmark updated.")
         return redirect(url_for("bm.show", bookmark_id=bookmark.id))

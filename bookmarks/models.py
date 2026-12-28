@@ -7,6 +7,7 @@ class Bookmark(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(db.String(200))
     url: Mapped[str] = mapped_column(db.String(500))
+    notes: Mapped[str | None] = mapped_column(db.Text)
 
 
 STARTERS = [

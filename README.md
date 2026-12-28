@@ -4,17 +4,22 @@ The code for the Elite Dev News **Flask Full Course – Step by Step** series: o
 grown part by part from a single route to a tested, deployed Flask project. Each part has its own tag,
 so you can check out exactly the code shown in that video.
 
-Built with Python 3.12, [uv](https://docs.astral.sh/uv/) and Flask 3.1 (plus Flask-SQLAlchemy 3.1 from part 05).
+Built with Python 3.12, [uv](https://docs.astral.sh/uv/) and Flask 3.1 (plus Flask-SQLAlchemy 3.1 from part 05 and
+Flask-Migrate 4.1 from part 08).
 
 ## Run it
 
 ```bash
 uv sync
+uv run flask --app bookmarks db upgrade
+uv run flask --app bookmarks seed
 uv run flask --app bookmarks run --debug
 ```
 
-Then open http://127.0.0.1:5000/ in your browser. Parts 01 to 06 keep everything in one `app.py`, so on those tags the
-command is `uv run flask --app app run --debug`.
+Then open http://127.0.0.1:5000/ in your browser. `db upgrade` creates `instance/bookmarks.db` from the migrations and
+`seed` adds the 12 starter bookmarks (only if the list is empty). Both steps start in part 08: on the part 05 to 07 tags
+the app creates its tables on its own, so you only need `uv sync` and the run command. Parts 01 to 06 keep everything in
+one `app.py`, so on those tags the command is `uv run flask --app app run --debug`.
 
 Part 02: same command, then open http://127.0.0.1:5000/bookmarks/ and http://127.0.0.1:5000/bookmarks/1.
 
@@ -52,6 +57,26 @@ Nothing imports a global `app`, so there are no circular imports. Endpoint names
 links use `url_for('bm.index')`, `url_for('bm.bookmarks')`, `url_for('bm.show', bookmark_id=...)` and so on
 (`uv run flask --app bookmarks routes` lists them all).
 
+Part 08: every bookmark now has an optional note (a Notes box on the add and edit forms, shown on the bookmark page). The
+database is changed with migrations (Flask-Migrate, which runs Alembic): `create_app()` no longer calls `db.create_all()`
+or adds the starters, so the app never touches the database while it starts. New files:
+
+```text
+bookmarks/
+  extensions.py   db = SQLAlchemy(...) and migrate = Migrate()
+  __init__.py     create_app(): migrate.init_app(app, db) and the "seed" command
+migrations/
+  alembic.ini, env.py, script.py.mako, README   made by flask db init
+  versions/31b02fb660b4_create_bookmark_table.py   the bookmark table as it was in part 07
+  versions/bd6a8e811b47_add_notes.py   adds the notes column
+```
+
+When you change a model: `uv run flask --app bookmarks db migrate -m "what changed"`, read the new file in
+`migrations/versions/`, then `uv run flask --app bookmarks db upgrade`. `db downgrade` undoes the last migration,
+`db current` and `db history` show where your database is. If you still have a database from part 07, keep your
+bookmarks with `uv run flask --app bookmarks db stamp 31b02fb660b4` (it already has that table) and then
+`uv run flask --app bookmarks db upgrade`.
+
 Debug mode is for your own machine only. Never turn it on for a server other people can reach.
 
 ## Parts
@@ -65,6 +90,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | 05 | Database with Flask-SQLAlchemy (SQLAlchemy 2) | [video](https://youtu.be/g5oYKCfG1Qc) | [`part-05`](../../tree/part-05) |
 | 06 | Edit, delete, 404 and pagination | [video](https://youtu.be/1l0Gsj0GRco) | [`part-06`](../../tree/part-06) |
 | 07 | App factory and blueprints | [video](https://youtu.be/W5831-CLpHI) | [`part-07`](../../tree/part-07) |
+| 08 | Migrations with Flask-Migrate | coming soon | [`part-08`](../../tree/part-08) |
 
 ## License
 

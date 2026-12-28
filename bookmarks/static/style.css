@@ -26,7 +26,8 @@ label {
   margin: 0.75rem 0;
 }
 
-input {
+input,
+textarea {
   font: inherit;
   padding: 0.3rem;
 }
