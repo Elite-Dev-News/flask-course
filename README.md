@@ -110,7 +110,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | 06 | Edit, delete, 404 and pagination | [video](https://youtu.be/1l0Gsj0GRco) | [`part-06`](../../tree/part-06) |
 | 07 | App factory and blueprints | [video](https://youtu.be/W5831-CLpHI) | [`part-07`](../../tree/part-07) |
 | 08 | Migrations with Flask-Migrate | [video](https://youtu.be/f60YnhnNDaY) | [`part-08`](../../tree/part-08) |
-| 09 | Forms, validation and CSRF with Flask-WTF | coming soon | [`part-09`](../../tree/part-09) |
+| 09 | Forms, validation and CSRF with Flask-WTF | [video](https://youtu.be/68micNETVZI) | [`part-09`](../../tree/part-09) |
 
 ## License
 
