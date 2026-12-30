@@ -2,7 +2,7 @@ import os
 
 from flask import Flask
 
-from bookmarks.extensions import db, migrate
+from bookmarks.extensions import csrf, db, migrate
 from bookmarks.models import add_starters
 from bookmarks.views import bp
 
@@ -16,6 +16,7 @@ def create_app(test_config=None):
 
     db.init_app(app)
     migrate.init_app(app, db)
+    csrf.init_app(app)
     app.register_blueprint(bp)
 
     @app.cli.command("seed")

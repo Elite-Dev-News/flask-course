@@ -4,8 +4,8 @@ The code for the Elite Dev News **Flask Full Course – Step by Step** series: o
 grown part by part from a single route to a tested, deployed Flask project. Each part has its own tag,
 so you can check out exactly the code shown in that video.
 
-Built with Python 3.12, [uv](https://docs.astral.sh/uv/) and Flask 3.1 (plus Flask-SQLAlchemy 3.1 from part 05 and
-Flask-Migrate 4.1 from part 08).
+Built with Python 3.12, [uv](https://docs.astral.sh/uv/) and Flask 3.1 (plus Flask-SQLAlchemy 3.1 from part 05,
+Flask-Migrate 4.1 from part 08 and Flask-WTF 1.3 from part 09).
 
 ## Run it
 
@@ -77,6 +77,25 @@ When you change a model: `uv run flask --app bookmarks db migrate -m "what chang
 bookmarks with `uv run flask --app bookmarks db stamp 31b02fb660b4` (it already has that table) and then
 `uv run flask --app bookmarks db upgrade`.
 
+Part 09: the add and edit forms are now Flask-WTF forms, and every form is protected against cross-site request
+forgery (CSRF). New and changed files:
+
+```text
+bookmarks/
+  forms.py        BookmarkForm: url (required, must be a URL), title (required, max 200), notes (optional, max 1000)
+  extensions.py   csrf = CSRFProtect()
+  __init__.py     create_app(): csrf.init_app(app)
+  views.py        add and edit use form.validate_on_submit(); edit fills the form with BookmarkForm(obj=bookmark)
+  templates/      add.html and edit.html render {{ form.csrf_token }}, the fields and each field's errors;
+                  show.html's Delete form gets a hidden csrf_token input
+```
+
+A bad value shows its error under the box (try `htmx.org` without `https://`: "Invalid URL.") and the form keeps what
+you typed. A POST without a valid token, for example from a form on another website, is refused with
+`400 Bad Request: The CSRF token is missing.` Any plain HTML form that posts to the app needs
+`<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">`. The token is signed with `SECRET_KEY`, so set a real
+one anywhere other than your own machine. No database change in this part.
+
 Debug mode is for your own machine only. Never turn it on for a server other people can reach.
 
 ## Parts
@@ -91,6 +110,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | 06 | Edit, delete, 404 and pagination | [video](https://youtu.be/1l0Gsj0GRco) | [`part-06`](../../tree/part-06) |
 | 07 | App factory and blueprints | [video](https://youtu.be/W5831-CLpHI) | [`part-07`](../../tree/part-07) |
 | 08 | Migrations with Flask-Migrate | [video](https://youtu.be/f60YnhnNDaY) | [`part-08`](../../tree/part-08) |
+| 09 | Forms, validation and CSRF with Flask-WTF | coming soon | [`part-09`](../../tree/part-09) |
 
 ## License
 

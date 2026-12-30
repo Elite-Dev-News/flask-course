@@ -8,6 +8,7 @@
   {% endif %}
   <p><a href="{{ url_for('bm.edit', bookmark_id=bookmark.id) }}">Edit</a></p>
   <form method="post" action="{{ url_for('bm.delete', bookmark_id=bookmark.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button type="submit">Delete</button>
   </form>
   <p><a href="{{ url_for('bm.bookmarks') }}">All bookmarks</a></p>
