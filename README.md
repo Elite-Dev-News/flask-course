@@ -141,7 +141,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | 07 | App factory and blueprints | [video](https://youtu.be/W5831-CLpHI) | [`part-07`](../../tree/part-07) |
 | 08 | Migrations with Flask-Migrate | [video](https://youtu.be/f60YnhnNDaY) | [`part-08`](../../tree/part-08) |
 | 09 | Forms, validation and CSRF with Flask-WTF | [video](https://youtu.be/68micNETVZI) | [`part-09`](../../tree/part-09) |
-| 10 | Users, password hashing and Flask-Login | coming soon | [`part-10`](../../tree/part-10) |
+| 10 | Users, password hashing and Flask-Login | [video](https://youtu.be/4WIYXKkFPOQ) | [`part-10`](../../tree/part-10) |
 
 ## License
 
