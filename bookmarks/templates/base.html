@@ -6,7 +6,19 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <nav><a href="{{ url_for('bm.index') }}">Bookmarks</a></nav>
+  <nav>
+    <a href="{{ url_for('bm.index') }}">Bookmarks</a>
+    {% if current_user.is_authenticated %}
+      <span class="who">{{ current_user.email }}</span>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Log out</button>
+      </form>
+    {% else %}
+      <a class="who" href="{{ url_for('auth.login') }}">Log in</a>
+      <a href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
+  </nav>
   <main>
     {% for message in get_flashed_messages() %}
       <p class="flash">{{ message }}</p>

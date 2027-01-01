@@ -5,21 +5,22 @@ grown part by part from a single route to a tested, deployed Flask project. Each
 so you can check out exactly the code shown in that video.
 
 Built with Python 3.12, [uv](https://docs.astral.sh/uv/) and Flask 3.1 (plus Flask-SQLAlchemy 3.1 from part 05,
-Flask-Migrate 4.1 from part 08 and Flask-WTF 1.3 from part 09).
+Flask-Migrate 4.1 from part 08, Flask-WTF 1.3 from part 09 and Flask-Login 0.6 from part 10).
 
 ## Run it
 
 ```bash
 uv sync
 uv run flask --app bookmarks db upgrade
-uv run flask --app bookmarks seed
 uv run flask --app bookmarks run --debug
 ```
 
-Then open http://127.0.0.1:5000/ in your browser. `db upgrade` creates `instance/bookmarks.db` from the migrations and
-`seed` adds the 12 starter bookmarks (only if the list is empty). Both steps start in part 08: on the part 05 to 07 tags
-the app creates its tables on its own, so you only need `uv sync` and the run command. Parts 01 to 06 keep everything in
-one `app.py`, so on those tags the command is `uv run flask --app app run --debug`.
+Then open http://127.0.0.1:5000/ in your browser. `db upgrade` creates `instance/bookmarks.db` from the migrations. From
+part 10 on, bookmarks belong to users: register at http://127.0.0.1:5000/register, then give your account the 12 starter
+bookmarks with `uv run flask --app bookmarks seed you@example.com` (the email you registered). On the part 08 and 09 tags
+`seed` takes no email and adds the starters for everyone. On the part 05 to 07 tags the app creates its tables on its own,
+so you only need `uv sync` and the run command. Parts 01 to 06 keep everything in one `app.py`, so on those tags the
+command is `uv run flask --app app run --debug`.
 
 Part 02: same command, then open http://127.0.0.1:5000/bookmarks/ and http://127.0.0.1:5000/bookmarks/1.
 
@@ -96,6 +97,35 @@ you typed. A POST without a valid token, for example from a form on another webs
 `<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">`. The token is signed with `SECRET_KEY`, so set a real
 one anywhere other than your own machine. No database change in this part.
 
+Part 10: every person gets their own private bookmark list. Users register with an email and a password, log in and
+log out (Flask-Login), and every bookmark page needs a login. New and changed files:
+
+```text
+bookmarks/
+  auth.py         the "auth" blueprint: /register, /login (follows ?next= only to pages on this site), /logout (POST)
+  models.py       User (email, password_hash) with set_password/check_password, the user_loader, Bookmark.owner_id
+  extensions.py   login_manager = LoginManager() with login_view "auth.login"; a naming convention for constraints
+  __init__.py     create_app(): login_manager.init_app(app), the auth blueprint, "seed EMAIL"
+  forms.py        LoginForm and RegisterForm (password at least 8 characters)
+  views.py        @login_required on every bookmark page; every query is filtered by current_user
+  templates/      login.html and register.html; base.html shows your email and a Log out button
+migrations/
+  versions/a26e916816da_add_users_and_owners.py   the user table and bookmark.owner_id
+```
+
+Passwords are never stored: `werkzeug.security.generate_password_hash` saves a salted scrypt hash
+(`scrypt:32768:8:1$...`). Opening a bookmark page while logged out redirects to `/login?next=...`, and asking for
+someone else's bookmark by its number (for example `/bookmarks/3` when it isn't yours) answers 404, for show, edit and
+delete alike. If you see `Exception: Missing user_loader or request_loader.`, the `@login_manager.user_loader` function
+is missing.
+
+Upgrading a database from part 09: `uv run flask --app bookmarks db upgrade` adds the user table and an empty owner
+column, so your old bookmarks have no owner and nobody sees them. Register, then run
+`uv run flask --app bookmarks seed you@example.com`: it gives every bookmark without an owner to that account. The
+owner column allows empty values on purpose (making it required would fail on the old rows, the same trap as in part 08).
+The naming convention in `extensions.py` gives the new foreign key a name; without it Alembic's SQLite batch mode stops
+with `ValueError: Constraint must have a name`.
+
 Debug mode is for your own machine only. Never turn it on for a server other people can reach.
 
 ## Parts
@@ -111,6 +141,7 @@ Debug mode is for your own machine only. Never turn it on for a server other peo
 | 07 | App factory and blueprints | [video](https://youtu.be/W5831-CLpHI) | [`part-07`](../../tree/part-07) |
 | 08 | Migrations with Flask-Migrate | [video](https://youtu.be/f60YnhnNDaY) | [`part-08`](../../tree/part-08) |
 | 09 | Forms, validation and CSRF with Flask-WTF | [video](https://youtu.be/68micNETVZI) | [`part-09`](../../tree/part-09) |
+| 10 | Users, password hashing and Flask-Login | coming soon | [`part-10`](../../tree/part-10) |
 
 ## License
 

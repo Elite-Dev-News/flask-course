@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>All bookmarks</h1>
+  <h1>My bookmarks</h1>
   <ul>
     {% for bookmark in page.items %}
       <li><a href="{{ url_for('bm.show', bookmark_id=bookmark.id) }}">{{ bookmark.title }}</a></li>
+    {% else %}
+      <li>No bookmarks yet.</li>
     {% endfor %}
   </ul>
+  {% if page.pages > 1 %}
   <p class="pages">
     {% if page.has_prev %}
       <a href="{{ url_for('bm.bookmarks', page=page.prev_num) }}">Previous</a>
@@ -16,5 +19,6 @@
       <a href="{{ url_for('bm.bookmarks', page=page.next_num) }}">Next</a>
     {% endif %}
   </p>
+  {% endif %}
   <a href="{{ url_for('bm.add') }}">Add bookmark</a>
 {% endblock %}

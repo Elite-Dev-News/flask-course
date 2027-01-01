@@ -46,3 +46,18 @@ button {
 .error {
   color: #c0392b;
 }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+nav form {
+  margin: 0;
+}
+
+.who {
+  margin-left: auto;
+  font-weight: 400;
+}
